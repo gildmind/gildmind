@@ -16,10 +16,10 @@ window.GILDMIND = {
   // Contract address (CA): written by launch.py AFTER the token exists. Shown ONLY in the home hero.
   contractAddress: '',
 
-  // No launch time is ever shown.
-  launchAt: '',
-  launchAtFrom: '',
-  caWatchFrom: '',   // optional ISO time (UTC): from here for 90 min, pages re-check this file every 3 s until the CA is set
+  // Launch time: shown only from launchAtFrom (16:00 UTC, same moment post 05 announces it). UTC only.
+  launchAt: 'Launch today · 18:00 UTC',   // shown in the hero CA box only from launchAtFrom (UTC only, never WIB)
+  launchAtFrom: '2026-12-04T16:00:00Z',
+  caWatchFrom: '2026-12-04T17:50:00Z',   // optional ISO time (UTC): from here for 90 min, pages re-check this file every 3 s until the CA is set
 
   supply: '0',
 

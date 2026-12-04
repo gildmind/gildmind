@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gildmind · An AI agent with its own wallet on Robinhood Chain</title>
+<meta name="description" content="Gildmind is an AI agent with its own wallet on Robinhood Chain. Its key is born in your browser, it spends only inside your rules, it reads every Pons launch, and every move leaves a signed receipt you can check.">
+<meta property="og:title" content="Gildmind · an AI agent with its own wallet">
+<meta property="og:description" content="Key born in your browser. Spends only inside your rules. Reads every Pons launch. A signed receipt for every move.">
+<meta property="og:url" content="https://gildmind.xyz/">
+<link rel="canonical" href="https://gildmind.xyz/">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03080A">
+<link rel="icon" href="/icon-32.png?v=h1" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=h1">
+<link rel="preload" href="/assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gildmind">
+<meta property="og:image" content="https://gildmind.xyz/assets/img/og-gild-2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gildmind.xyz/assets/img/og-gild-2.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=a4dff4aac9">
+<link rel="stylesheet" href="/assets/css/gild.css?v=82e8fa1518">
+<script src="/config.js?v=126eea39f9"></script>
+<script src="/assets/js/redirect.js?v=1372375ed9"></script>
+<!-- @/head -->
+<link rel="preload" as="image" href="/assets/img/scene-01.webp?v=5814779408" fetchpriority="high">
+<link rel="stylesheet" href="/assets/css/home-gild.css?v=d888462db8">
+</head>
+<body class="g-home is-loading" data-smooth>
+<!-- @nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav g-nav" id="nav">
+  <nav class="g-nav__bar" aria-label="Main">
+    <a class="g-brand" href="/" aria-label="Gildmind home"><span class="g-brand__mark" aria-hidden="true"></span><span class="g-brand__word"><b>gild</b>mind</span></a>
+    <ul class="g-nav__links">
+      <li><a href="/app">App</a></li>
+      <li><a href="/#assay">X-ray</a></li>
+      <li><a href="/#evidence">Evidence</a></li>
+      <li><a href="/#tiers">Tiers</a></li>
+      <li><a href="/token">Token</a></li>
+      <li><a href="/#faq">Questions</a></li>
+    </ul>
+    <div class="g-nav__act">
+      <a class="g-btn g-btn--dark" href="/app#account">Connect wallet</a>
+      <button class="g-btn g-nav__menu menu-btn" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Menu</button>
+    </div>
+  </nav>
+</header>
+<div class="g-menu menu" id="menu" hidden role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="g-menu__top"><a class="g-brand" href="/" aria-label="Gildmind home"><span class="g-brand__mark" aria-hidden="true"></span><span class="g-brand__word"><b>gild</b>mind</span></a><button class="g-menu__close menu-btn" type="button" aria-controls="menu" aria-expanded="true">Close</button></div>
+  <div class="g-menu__list">
+    <a class="g-menu__link" style="--i:0" href="/app#agent"><span class="g-menu__n">01</span><span class="g-menu__t">Make your agent</span><span class="g-menu__c">Forge</span></a>
+    <a class="g-menu__link" style="--i:1" href="/app#xray"><span class="g-menu__n">02</span><span class="g-menu__t">Launch X-ray</span><span class="g-menu__c">Assay</span></a>
+    <a class="g-menu__link" style="--i:2" href="/radar"><span class="g-menu__n">03</span><span class="g-menu__t">Launch radar</span><span class="g-menu__c">Prospect</span></a>
+    <a class="g-menu__link" style="--i:3" href="/app#auto"><span class="g-menu__n">04</span><span class="g-menu__t">Autopilot</span><span class="g-menu__c">Pilot</span></a>
+    <a class="g-menu__link" style="--i:4" href="/agents"><span class="g-menu__n">05</span><span class="g-menu__t">Public agents</span><span class="g-menu__c">Hall</span></a>
+    <a class="g-menu__link" style="--i:5" href="/verify"><span class="g-menu__n">06</span><span class="g-menu__t">Verify a receipt</span><span class="g-menu__c">Proof</span></a>
+    <a class="g-menu__link" style="--i:6" href="/token"><span class="g-menu__n">07</span><span class="g-menu__t">$GILDMIND</span><span class="g-menu__c">Token</span></a>
+    <a class="g-menu__link" style="--i:7" href="/docs"><span class="g-menu__n">08</span><span class="g-menu__t">Docs</span><span class="g-menu__c">Codex</span></a>
+  </div>
+  <div class="g-menu__foot"><div class="g-foot__soc"><a class="g-icon" href="#" data-link="x" aria-label="Gildmind on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a><a class="g-icon" href="#" data-link="telegram" aria-label="Gildmind on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2L18.3 19.3c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 13.1 1.5 11.6c-1-.3-1-1 .2-1.5L20 3c.9-.3 1.6.2 1.4 1.2z"/></svg></a><a class="g-icon" href="#" data-link="github" aria-label="Gildmind source code on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></div><span>Robinhood Chain · 4663 · times in UTC</span></div>
+</div>
+<!-- @/nav -->
+
+<div class="hl" data-loader aria-hidden="true">
+  <div class="hl__in">
+    <span class="hl__pct" data-loader-pct>0%</span>
+    <span class="hl__dots" data-loader-dots></span>
+    <span class="hl__t" data-loader-t>Loading the scenes</span>
+  </div>
+</div>
+
+<div class="cine-stage" aria-hidden="true">
+  <div class="cine-fallback" data-fallback></div>
+  <canvas class="cine-gl" data-gl></canvas>
+  <div class="cine-shade"></div>
+</div>
+<div class="cine-frame" aria-hidden="true"><i class="cine-frame__bar" data-progress></i></div>
+
+<nav class="cine-side" aria-label="Chapters" data-side>
+  <button type="button" data-go="0" class="is-on"><i></i>Agent</button>
+  <button type="button" data-go="1"><i></i>Vault</button>
+  <button type="button" data-go="2"><i></i>Rules</button>
+  <button type="button" data-go="3"><i></i>Receipts</button>
+  <button type="button" data-go="4"><i></i>X-ray</button>
+  <button type="button" data-go="5"><i></i>Pilot</button>
+</nav>
+
+<div class="cine-bar" data-bar>
+  <div class="cine-bar__soc">
+    <a class="g-icon" href="#" data-link="x" aria-label="Gildmind on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+    <a class="g-icon" href="#" data-link="telegram" aria-label="Gildmind on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2L18.3 19.3c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 13.1 1.5 11.6c-1-.3-1-1 .2-1.5L20 3c.9-.3 1.6.2 1.4 1.2z"/></svg></a>
+    <a class="g-icon" href="#" data-link="github" aria-label="Gildmind source code on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+  <button class="cine-bar__scroll" type="button" data-next><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v8M2.5 6.5L6 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span data-scroll-t>Scroll to explore</span></button>
+  <a class="cine-bar__r" href="#" data-link="telegram">Chat on Telegram<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2L18.3 19.3c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 13.1 1.5 11.6c-1-.3-1-1 .2-1.5L20 3c.9-.3 1.6.2 1.4 1.2z"/></svg></a>
+  <a class="cine-bar__r cine-bar__docs" href="/docs">Read the docs<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+</div>
+
+<main id="main">
+<section class="cine" id="top" data-cine aria-label="What Gildmind does">
+  <div class="cine-pin">
+
+    <article class="ch is-on" data-ch="0">
+      <div class="ch__txt">
+        <p class="g-eyebrow ch__eye" data-scramble>01 · Agent · Forge</p>
+        <h1 class="ch__h"><span class="ln"><span>An AI agent</span></span><span class="ln"><span>with <em>its own</em></span></span><span class="ln"><span><b>wallet.</b></span></span></h1>
+        <p class="ch__lead">Make an agent whose key is born in your browser and never leaves it. It spends only inside your rules, reads every Pons launch on Robinhood Chain, and signs a receipt for every move.</p>
+        <div class="ch__cta"><a class="g-btn" href="/app#agent"><i class="g-play"></i>Make your agent</a><a class="g-btn g-btn--dark" href="/app#xray">X-ray a launch</a></div>
+        <div class="g-ca ch__ca" data-ca>
+          <span class="g-ca__k">CA</span>
+          <span class="g-ca__v ca-soon"><span class="ca-soon-t">CA coming soon</span><span class="g-ca__dots" data-dots></span></span>
+          <span class="g-ca__v ca-live" hidden><code class="ca-addr"></code></span>
+          <button class="g-ca__copy ca-copy" type="button" aria-label="Copy the contract address"><span>COPY</span></button>
+          <span class="g-ca__chain">Robinhood Chain · Pons · 4663</span>
+        </div>
+      </div>
+      <aside class="g-panel ch__card" aria-label="Live status">
+        <div class="g-panel__label"><span>Live status</span><span class="g-live"></span></div>
+        <div class="g-row">Release<b class="g-up">Live</b></div>
+        <div class="g-row">Chain<b>Robinhood · 4663</b></div>
+        <div class="g-row">Latest block<b class="g-num" data-block>reading…</b></div>
+        <div class="g-row">Receipts<b>EIP-191 signed</b></div>
+        <div class="g-row">Funds held by us<b class="g-goldtxt">0</b></div>
+      </aside>
+    </article>
+
+    <article class="ch" data-ch="1">
+      <div class="ch__txt">
+        <p class="g-eyebrow ch__eye" data-scramble>02 · Vault · Key</p>
+        <h2 class="ch__h"><span class="ln"><span>A key born</span></span><span class="ln"><span>in <em>your browser</em></span></span></h2>
+        <p class="ch__lead">Your agent's private key is made on your device and sealed with a passphrase only you know. It is never sent to us, so nobody can spend for it but you, and nobody can recover it for you either. Export an encrypted backup any time.</p>
+        <div class="ch__cta"><a class="g-btn" href="/app#agent"><i class="g-play"></i>Create the key</a><a class="g-btn g-btn--dark" href="/docs#keys">Where the key lives</a></div>
+      </div>
+      <aside class="g-panel ch__card" aria-label="Key facts">
+        <div class="g-panel__label"><span>Vault</span><span>on this device</span></div>
+        <div class="g-row">Made by<b>Web Crypto</b></div>
+        <div class="g-row">Sealed with<b>AES-256-GCM</b></div>
+        <div class="g-row">Passphrase stretch<b class="g-num">PBKDF2 · 600,000</b></div>
+        <div class="g-row">Sent to a server<b class="g-goldtxt">Never</b></div>
+        <div class="g-row">Backup<b>Encrypted file</b></div>
+      </aside>
+    </article>
+
+    <article class="ch" data-ch="2">
+      <div class="ch__txt">
+        <p class="g-eyebrow ch__eye" data-scramble>03 · Rules · Ward</p>
+        <h2 class="ch__h"><span class="ln"><span>It spends only</span></span><span class="ln"><span>inside <em>your rules</em></span></span></h2>
+        <p class="ch__lead">Set a daily cap, a cap per action and an allow-list of addresses. The agent checks them before it signs anything. A send that breaks one is refused and the log says which rule stopped it.</p>
+        <div class="ch__cta"><a class="g-btn" href="/app#agent"><i class="g-play"></i>Set the rules</a></div>
+      </div>
+      <aside class="g-panel ch__card" aria-label="Rules">
+        <div class="g-panel__label"><span>Rules</span><span>checked before signing</span></div>
+        <div class="g-row">Daily cap<b>ETH you choose</b></div>
+        <div class="g-row">Per-action cap<b>ETH you choose</b></div>
+        <div class="g-row">Allow-list<b>Addresses you trust</b></div>
+        <div class="g-row">Breaks a rule<b class="g-goldtxt">Refused + logged</b></div>
+        <div class="g-row">Who can change them<b>Only you</b></div>
+      </aside>
+    </article>
+
+    <article class="ch" data-ch="3">
+      <div class="ch__txt">
+        <p class="g-eyebrow ch__eye" data-scramble>04 · Receipts · Ledger</p>
+        <h2 class="ch__h"><span class="ln"><span>A signed receipt</span></span><span class="ln"><span>for <em>every move</em></span></span></h2>
+        <p class="ch__lead">Funding, sends, rule changes, trades: each one becomes a receipt in canonical JSON, signed with EIP-191 by the agent's own key. Anyone can paste one into the verify page and see the signer recomputed in their browser.</p>
+        <div class="ch__cta"><a class="g-btn" href="/verify"><i class="g-play"></i>Verify a receipt</a><a class="g-btn g-btn--dark" href="/agents">Public agents</a></div>
+      </div>
+      <aside class="g-panel ch__card" aria-label="Receipts">
+        <div class="g-panel__label"><span>Ledger</span><span>per agent</span></div>
+        <div class="g-row">Format<b>Canonical JSON</b></div>
+        <div class="g-row">Signature<b>EIP-191</b></div>
+        <div class="g-row">Signed by<b>The agent's own key</b></div>
+        <div class="g-row">Checked by<b class="g-goldtxt">Anyone, no wallet</b></div>
+        <div class="g-row">Kinds<b>Born · Fund · Send · Rules · Auto</b></div>
+      </aside>
+    </article>
+
+    <article class="ch" data-ch="4">
+      <div class="ch__txt">
+        <p class="g-eyebrow ch__eye" data-scramble>05 · X-ray · Assay</p>
+        <h2 class="ch__h"><span class="ln"><span>Read any launch</span></span><span class="ln"><span><em>before you buy</em></span></span></h2>
+        <p class="ch__lead">Paste a Pons contract and Gildmind reads it straight from Robinhood Chain: the curve, who holds what, the dev wallet, the first-block buyers. Every number links to the chain explorer, so you can check it yourself.</p>
+        <div class="ch__cta"><a class="g-btn" href="/app#xray"><i class="g-play"></i>X-ray a launch</a><a class="g-btn g-btn--dark" href="/radar">Launch radar</a></div>
+      </div>
+      <aside class="g-panel ch__card" aria-label="Newest launches">
+        <div class="g-panel__label"><span>Prospect · newest</span><span class="g-live"></span></div>
+        <div data-mini-radar><div class="g-row">Reading Pons<b>…</b></div></div>
+        <p class="g-note">From the Pons API · refreshes every 30 s</p>
+      </aside>
+    </article>
+
+    <article class="ch" data-ch="5">
+      <div class="ch__txt">
+        <p class="g-eyebrow ch__eye" data-scramble>06 · Autopilot · Pilot</p>
+        <h2 class="ch__h"><span class="ln"><span>An agent that</span></span><span class="ln"><span><em>keeps watch</em></span></span></h2>
+        <p class="ch__lead">Sign your rules once and Autopilot works new launches for you, on paper or for real, only while your tab is open. Watch tracks the wallets and coins you pick. Every buy, sell and alert leaves a receipt.</p>
+        <div class="ch__cta"><a class="g-btn" href="/app#auto"><i class="g-play"></i>Start on paper</a><a class="g-btn g-btn--dark" href="/app#watch">Watch a wallet</a></div>
+      </div>
+      <aside class="g-panel ch__card" aria-label="Autopilot">
+        <div class="g-panel__label"><span>Pilot</span><span>inside signed rules</span></div>
+        <div class="g-row">Modes<b>Paper · Live</b></div>
+        <div class="g-row">Buys<b>Launches after you press Start</b></div>
+        <div class="g-row">Every trade<b class="g-goldtxt">Signed receipt</b></div>
+        <div class="g-row">Stops when<b>Tab closes or agent locks</b></div>
+        <div class="g-row">Watch slots<b class="g-num">3 · 10 · 25</b></div>
+      </aside>
+    </article>
+
+  </div>
+</section>
+
+<div class="hs-wrap">
+
+<section class="hs" id="assay" aria-labelledby="assay-t">
+  <div class="hs__head">
+    <h2 class="g-title" id="assay-t">Launch radar <em>for every Pons coin</em></h2>
+    <p class="g-lead">The newest launches on Robinhood Chain, read live from Pons. Pick one to see its curve and market at a glance, then open the full X-ray: holders, dev wallet and first-block buyers.</p>
+  </div>
+  <div class="rx" data-rx>
+    <div class="g-panel rx__list">
+      <div class="g-panel__label"><span>Newest launches</span><span data-rx-age>live</span></div>
+      <ol class="rx__ol" data-rx-list><li class="rx__empty">Reading Pons…</li></ol>
+    </div>
+    <div class="g-panel rx__card" data-rx-card>
+      <div class="g-panel__label"><span>Assay</span><span data-rx-sym>–</span></div>
+      <div class="rx__top"><img class="rx__art" data-rx-art alt="" width="72" height="72" hidden><div><h3 class="rx__name" data-rx-name>Pick a launch</h3><p class="rx__ca g-mono" data-rx-ca>–</p></div></div>
+      <div class="rx__meter"><div class="rx__meter-head"><span>Curve</span><b data-rx-pct>–</b></div><div class="rx__bar"><i data-rx-bar></i></div><p class="g-note" data-rx-th></p></div>
+      <div class="rx__grid">
+        <div><span>Market cap</span><b data-rx-mc>–</b></div>
+        <div><span>Volume</span><b data-rx-vol>–</b></div>
+        <div><span>Trades</span><b data-rx-tr>–</b></div>
+        <div><span>Launched</span><b data-rx-age2>–</b></div>
+      </div>
+      <div class="rx__act"><a class="g-btn" href="/app#xray" data-rx-go><i class="g-play"></i>Full X-ray</a><a class="g-btn g-btn--dark" href="/radar">All launches</a></div>
+      <p class="g-note">Read-only. Nothing here is a recommendation to buy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="hs" id="evidence" aria-labelledby="ev-t">
+  <div class="hs__head">
+    <h2 class="g-title" id="ev-t">Evidence <em>for every feature</em></h2>
+    <p class="g-lead">Each line says what Gildmind runs today and how to check it yourself. Anything that is not live yet, or that we will never do, is marked that way.</p>
+  </div>
+  <div class="ev__meter" aria-hidden="true" data-ev-meter></div>
+  <div class="ev__keys g-mono" data-ev-keys></div>
+  <ul class="ev" data-ev>
+    <li data-s="ok"><div><h3>Agent wallet in your browser</h3><span class="g-badge g-badge--ok">✓ Verified</span></div><p>The key is generated by your browser, sealed with AES-256-GCM under your passphrase (PBKDF2, 600,000 rounds) and stored on this device. Check: open the Network tab while you create one; it is never sent.</p></li>
+    <li data-s="ok"><div><h3>Spend rules</h3><span class="g-badge g-badge--ok">✓ Verified</span></div><p>Daily cap, per-action cap and allow-list are checked before every signature. A send that breaks one is refused and the log names the rule.</p></li>
+    <li data-s="ok"><div><h3>Signed receipts</h3><span class="g-badge g-badge--ok">✓ Verified</span></div><p>Every action is a canonical-JSON receipt signed EIP-191 by the agent's key. The verify page recomputes the signer in your browser, no wallet needed.</p></li>
+    <li data-s="live"><div><h3>Launch X-ray</h3><span class="g-badge g-badge--ok">● Live</span></div><p>Reads a Pons launch from Robinhood Chain: curve, holders, dev wallet and first-block buyers, each number linked to the explorer.</p></li>
+    <li data-s="live"><div><h3>Launch radar</h3><span class="g-badge g-badge--ok">● Live</span></div><p>Every new Pons launch, newest first, straight from the Pons API. The list above is the same feed.</p></li>
+    <li data-s="live"><div><h3>Autopilot</h3><span class="g-badge g-badge--ok">● Live</span></div><p>Trades new launches only inside rules you sign at Start, on paper or with real ETH from the agent's own wallet. Every buy and sell is a receipt. It runs only while the tab is open.</p></li>
+    <li data-s="live"><div><h3>Watch</h3><span class="g-badge g-badge--ok">● Live</span></div><p>Follows the wallets and coins you pick and tells you when they move: 3 slots free, 10 for holders, 25 for Pro.</p></li>
+    <li data-s="live"><div><h3>Ask your agent</h3><span class="g-badge g-badge--ok">● Live</span></div><p>Llama 3.3 70B on Cloudflare Workers AI with read-only chain tools (balance, transaction, token). It can read, it can not sign or send.</p></li>
+    <li data-s="live"><div><h3>Public agents</h3><span class="g-badge g-badge--ok">● Live</span></div><p>Publish your agent's profile if you want. Each receipt on it is re-verified in the visitor's own browser.</p></li>
+    <li data-s="soon"><div><h3>Holder pass</h3><span class="g-badge g-badge--gold">◌ At launch</span></div><p>Higher daily limits, read on-chain from your $GILDMIND balance at the moment of use. Nothing to stake or lock. It turns on when the CA is live.</p></li>
+    <li data-s="soon" data-gh><div><h3>Source code</h3><span class="g-badge g-badge--gold" data-gh-badge>◌ Soon</span></div><p>Site, engine and tests in one public repository, linked from every page footer.</p></li>
+    <li data-s="never"><div><h3>Custody</h3><span class="g-badge g-badge--off">✕ Never</span></div><p>We never hold funds. No deposits, no withdrawals through us, no pooled wallet. The only wallet your agent uses is its own.</p></li>
+  </ul>
+</section>
+
+<section class="hs" id="tiers" aria-labelledby="ti-t">
+  <div class="hs__head">
+    <h2 class="g-title" id="ti-t">A holder pass <em>read from the chain</em></h2>
+    <p class="g-lead">Every wallet gets Gildmind free. Holding $GILDMIND raises the daily limits for Ask and Watch. The balance is read on Robinhood Chain the moment you use a feature: nothing to deposit, stake or lock.</p>
+  </div>
+  <div class="ti">
+    <div class="ti__stats">
+      <div class="ti__s"><b class="g-num">15</b><span class="g-label">Asks a day · free</span><p>Every connected wallet. 3 Watch slots, X-ray and radar without limits.</p></div>
+      <div class="ti__s"><b class="g-num">1,000,000</b><span class="g-label">$GILDMIND · Holder</span><p>60 asks a day and 10 Watch slots.</p></div>
+      <div class="ti__s"><b class="g-num">5,000,000</b><span class="g-label">$GILDMIND · Pro</span><p>200 asks a day and 25 Watch slots.</p></div>
+      <div class="ti__s"><b class="g-num g-goldtxt">0</b><span class="g-label">Deposits held</span><p>The pass only reads your balance. Your tokens never leave your wallet.</p></div>
+    </div>
+    <aside class="g-panel ti__card" aria-label="Pass check">
+      <div class="g-panel__label"><span>Pass check</span><span>on use</span></div>
+      <div class="g-row">Read from<b>Robinhood Chain</b></div>
+      <div class="g-row">Holder from<b class="g-num">1,000,000</b></div>
+      <div class="g-row">Pro from<b class="g-num">5,000,000</b></div>
+      <div class="g-row">Token<b>$GILDMIND on Pons</b></div>
+      <div class="g-row">Dev wallets<b class="g-goldtxt"><a href="/token#wallets">Listed on /token</a></b></div>
+      <p class="g-note">On this site the contract address appears only on this page, in the first screen. Officially it is published in three places only: the hero of gildmind.xyz, the pinned post on X @gildmind and the Telegram channel t.me/gildmind. Any other address is not ours.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="hs" id="faq" aria-labelledby="faq-t">
+  <div class="faq">
+    <h2 class="g-title" id="faq-t">Questions <em>about Gildmind</em></h2>
+    <div class="faq__list" data-faq>
+      <details><summary>Do I need a wallet to try it?</summary><p>No. Launch X-ray, the radar and the verify page work without one. You connect a wallet (address only, one signature to sign in) when you want to fund your agent, swap or use the holder pass.</p></details>
+      <details><summary>Where does my agent's key live?</summary><p>Only in this browser, encrypted with your passphrase. We never receive it and can not recover it. Export an encrypted backup file and keep it somewhere safe.</p></details>
+      <details><summary>Can the agent spend more than I allow?</summary><p>No. Before every signature it checks your daily cap, per-action cap and allow-list. If a send breaks one, it refuses and the log names the rule.</p></details>
+      <details><summary>What is a receipt?</summary><p>A small JSON record of one action (what, how much, to whom, when) signed by the agent's key with EIP-191. Paste it into /verify and your browser recomputes who signed it.</p></details>
+      <details><summary>Does Gildmind hold my funds?</summary><p>No. There is no deposit and no pooled wallet. Your agent has its own address and only you hold its key.</p></details>
+      <details><summary>What can Ask do?</summary><p>Answer questions and read the chain for you: balances, transactions, tokens, launches. It has no key and can not sign or send anything.</p></details>
+      <details><summary>Is there a token?</summary><p>Yes, $GILDMIND on Pons, Robinhood Chain. On this site its contract address is shown only in the first screen of this page; officially it is also in the pinned post on X @gildmind and on t.me/gildmind. Every dev wallet is listed on /token.</p></details>
+      <details><summary>What does holding $GILDMIND give me?</summary><p>Higher daily limits: 60 asks and 10 Watch slots from 1,000,000, 200 asks and 25 slots from 5,000,000. The balance is read when you use a feature.</p></details>
+      <details><summary>Which chain does it use?</summary><p>Robinhood Chain, chain id 4663. Times on this site are in UTC.</p></details>
+      <details><summary>Why the name Gildmind?</summary><p>A mind with a gold edge: an AI agent that keeps its own wallet, on a chain whose colour is green.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="hs hs-end" aria-labelledby="end-t">
+  <div class="end">
+    <div class="end__txt">
+      <h2 class="g-title end__h" id="end-t">An agent that <em>answers to you</em></h2>
+      <p class="g-lead">Make one in a minute. Its key stays in your browser, its rules are yours, and every move it makes leaves a receipt anyone can check.</p>
+      <div class="ch__cta"><a class="g-btn" href="/app#agent"><i class="g-play"></i>Make your agent</a><a class="g-btn g-btn--dark" href="/docs">Read the docs</a></div>
+    </div>
+    <div class="end__art" aria-hidden="true"><img src="/assets/img/scene-07.webp?v=ae9ed864af" alt="" loading="lazy" width="1920" height="1088"></div>
+  </div>
+</section>
+
+</div>
+</main>
+
+<!-- @footer -->
+<footer class="g-foot" id="foot">
+  <div class="g-foot__in">
+    <div class="g-foot__grid">
+      <div class="g-foot__brand">
+        <a class="g-brand" href="/" aria-label="Gildmind home"><span class="g-brand__mark" aria-hidden="true"></span><span class="g-brand__word"><b>gild</b>mind</span></a>
+        <p>An AI agent with its own wallet on Robinhood Chain. Its key is born in your browser, it spends only inside your rules, and every move leaves a signed receipt.</p>
+        <div class="g-foot__soc"><a class="g-icon" href="#" data-link="x" aria-label="Gildmind on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a><a class="g-icon" href="#" data-link="telegram" aria-label="Gildmind on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.4 4.2L18.3 19.3c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.2 13.1 1.5 11.6c-1-.3-1-1 .2-1.5L20 3c.9-.3 1.6.2 1.4 1.2z"/></svg></a><a class="g-icon" href="#" data-link="github" aria-label="Gildmind source code on GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a></div>
+      </div>
+      <div class="g-foot__col"><h3>App</h3><a href="/app#agent">Make your agent</a><a href="/app#xray">Launch X-ray</a><a href="/app#auto">Autopilot</a><a href="/app#watch">Watch</a><a href="/app#ask">Ask your agent</a><a href="/app#swap">Swap</a></div>
+      <div class="g-foot__col"><h3>Proof</h3><a href="/verify">Verify a receipt</a><a href="/agents">Public agents</a><a href="/radar">Launch radar</a><a href="/stats">Live stats</a><a href="#" data-link="github">Source code</a></div>
+      <div class="g-foot__col"><h3>Learn</h3><a href="/docs">Docs</a><a href="/docs#keys">Where the key lives</a><a href="/docs#receipts">Receipts</a><a href="/docs#xray">How X-ray reads a launch</a><a href="/docs#api">API</a><a href="/token">$GILDMIND</a></div>
+    </div>
+    <div class="g-foot__facts">
+      <div><b>© <span data-year>2026</span> Gildmind</b><span>Provided as it is</span></div>
+      <div><b>Keys</b><span>Born and kept in your browser</span></div>
+      <div><b>Funds</b><span>Never held by us</span></div>
+      <div><b>Data</b><span>Robinhood Chain · 4663 · UTC</span></div>
+    </div>
+    <p class="g-foot__credit">Scene art made with FLUX.2 on Cloudflare Workers AI. Fonts: Instrument Sans, JetBrains Mono, Departure Mono (SIL OFL).</p>
+  </div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=fa5a04c0ea" defer></script>
+<!-- @/scripts -->
+<script src="/assets/js/home-cine.js?v=e980411d92" defer></script>
+</body>
+</html>

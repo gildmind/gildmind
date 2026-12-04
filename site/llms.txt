@@ -1,0 +1,27 @@
+# Gildmind ($GILDMIND): what it is and how to check every claim
+
+Gildmind is a web app on Robinhood Chain (chain id 4663). A visitor makes an agent: an AI agent with its own self-custody
+wallet. The private key is generated in the visitor's browser (crypto.getRandomValues), sealed with a passphrase
+(PBKDF2-SHA256 + AES-GCM) and stored only on that device; it is never sent to Gildmind. The agent spends only inside rules
+its owner sets (daily cap, per-action cap, allow-list), signs every transaction locally, and signs a JSON receipt (EIP-191)
+for every action. Other tools: Launch X-ray (replays a token's first hour from Robinhood Chain Transfer logs), Watch (polls
+new blocks for chosen wallets/tokens while the tab is open), Ask (Workers AI answers from data the browser gathered, optional
+voice), Autopilot (paper mode by default), Swap (LI.FI routes from the connected wallet).
+
+Token: $GILDMIND on Robinhood Chain, made on the Pons launchpad. Contract address: on the site only in the hero of https://gildmind.xyz (until it exists the hero says "Soon"); officially published in three places only: that hero, the pinned post on X @gildmind and the Telegram channel t.me/gildmind.
+Holder pass: read live from the connected wallet's balance (Free 0 · Holder 1,000,000+ · Pro 5,000,000+). Nothing staked or locked. No revenue share.
+Dev and team wallets: listed with their rules at https://gildmind.xyz/token#wallets before the CA goes live.
+
+## Check it yourself
+- Verify any receipt (recover the signer, check the named transaction): https://gildmind.xyz/verify
+- Re-run a Launch X-ray on the chain, e.g. $LTNS: https://gildmind.xyz/app#xray/0x6c29b040f7d139c93d22f8d6e29b1528e3ca4bf9
+- Autopilot (paper mode, signed decisions on new Pons launches): https://gildmind.xyz/app#auto
+- Public agents and their signed receipts (JSON: https://gildmind.xyz/api/agents): https://gildmind.xyz/agents
+- Launch Radar, every new Pons launch live (JSON: https://gildmind.xyz/api/pons/radar): https://gildmind.xyz/radar
+- How the key is made and kept, how X-ray reads a launch, the API: https://gildmind.xyz/docs
+- Live chain reads use public Robinhood Chain RPCs (publicnode, drpc, daybreak); the explorer is https://robinhoodchain.blockscout.com
+
+Provided as it is. No roadmap.
+
+## Links
+Website https://gildmind.xyz · App https://gildmind.xyz/app · Token https://gildmind.xyz/token

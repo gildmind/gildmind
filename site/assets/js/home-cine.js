@@ -10,7 +10,9 @@
   const CFG = W.GILDMIND || {};
   const REDUCE = W.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const N = 6;
-  const SC = [1, 2, 3, 4, 5, 6].map((n) => ({ img: `/assets/img/scene-0${n}.webp`, dep: `/assets/img/scene-0${n}-d.webp` }));
+  // literal paths so build.py stamps each with ?v=<hash> (scene 1 then matches the <link rel=preload> in index.html: one download, not two)
+  const SC = [['/assets/img/scene-01.webp?v=5814779408', '/assets/img/scene-01-d.webp?v=d4fc7f482b'], ['/assets/img/scene-02.webp?v=1487114e35', '/assets/img/scene-02-d.webp?v=1eccc69972'], ['/assets/img/scene-03.webp?v=3d45a2a780', '/assets/img/scene-03-d.webp?v=333c1960c9'],
+    ['/assets/img/scene-04.webp?v=34146285a3', '/assets/img/scene-04-d.webp?v=15e900ae29'], ['/assets/img/scene-05.webp?v=d2223042ab', '/assets/img/scene-05-d.webp?v=ed436b6b03'], ['/assets/img/scene-06.webp?v=a5888fd870', '/assets/img/scene-06-d.webp?v=ec063bd765']].map(([img, dep]) => ({ img, dep }));
   const FOC = [[0.64, 0.46], [0.4, 0.4], [0.42, 0.46], [0.4, 0.5], [0.41, 0.42], [0.5, 0.42]];
   const ZB = [1.03, 1.12, 1.1, 1.12, 1.1, 1.06];   // base zoom per scene (room to pan the subject to the right of the text)   // focal points (portrait crops + dolly target)
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -237,10 +239,11 @@ void main(){
 
   const money = (v) => (v == null || !isFinite(v) ? '–' : '$' + (v >= 1e6 ? (v / 1e6).toFixed(2) + 'M' : v >= 1e3 ? (v / 1e3).toFixed(1) + 'k' : v.toFixed(0)));
   const age = (s) => { if (!s) return '–'; const d = Math.max(0, Date.now() / 1000 - s); return d < 60 ? Math.floor(d) + 's' : d < 3600 ? Math.floor(d / 60) + 'm' : d < 86400 ? Math.floor(d / 3600) + 'h' : Math.floor(d / 86400) + 'd'; };
-  const art = (u) => (!u ? '' : u.startsWith('ipfs://') ? 'https://dbk-vercel.vercel.app/api/ipfs/content/' + u.slice(7) : u);
+  // coin art: ipfs via the gateway, https only (http = mixed content, blocked by CSP), never gmgn.ai (CORP same-origin)
+  const art = (u) => (!u ? '' : u.startsWith('ipfs://') ? 'https://dbk-vercel.vercel.app/api/ipfs/content/' + u.slice(7).replace(/^ipfs\//, '') : /^https:\/\/[^\s"'<>]+$/i.test(u) && !/^https:\/\/([a-z0-9-]+\.)?gmgn\.ai\//i.test(u) ? u : '');
   const norm = (c) => ({
     ca: c.ca || c.address || '', sym: (c.symbol || '?').toUpperCase(), name: c.name || '', art: art(c.art || c.artwork || c.image || ''),
-    at: c.createdAt || 0, prog: c.graduated || c.stage === 'migrated' ? 1 : c.progress != null ? c.progress : c.raisedEth != null && c.thresholdEth ? c.raisedEth / c.thresholdEth : 0,
+    at: c.createdAt || 0, prog: c.graduated || c.stage === 'migrated' || c.stage === 'graduated' || c.graduatedAt ? 1 : c.progress != null ? c.progress : c.raisedEth != null && c.thresholdEth ? c.raisedEth / c.thresholdEth : 0,
     mc: c.marketCapUsd, vol: c.volumeUsd, trades: c.trades != null ? c.trades : c.tradeCount,
     raised: c.raisedEth != null ? c.raisedEth : c.raisedQuote, th: c.thresholdEth != null ? c.thresholdEth : c.thresholdQuote,
     q: (c.quote && c.quote.symbol) || c.quoteSymbol || 'ETH',

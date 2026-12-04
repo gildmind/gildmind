@@ -316,7 +316,7 @@
       {
         if (!dlg) {
           dlg = D.createElement('div'); dlg.className = 'modal'; dlg.hidden = true; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'soon-t');
-          dlg.innerHTML = `<div class="modal__box" style="text-align:center"><button class="modal__x" type="button" data-close aria-label="Close">${I.x}</button><img class="soon-mark" src="/assets/img/mark.png?v=fdc5b2765c?v=h1" alt="" style="margin:0 auto 14px"><h2 id="soon-t">COMING SOON</h2><p id="soon-s" style="margin-top:8px"></p><button class="btn btn--ink" type="button" data-close style="margin-top:20px">Got it</button></div>`;
+          dlg.innerHTML = `<div class="modal__box" style="text-align:center"><button class="modal__x" type="button" data-close aria-label="Close">${I.x}</button><img class="soon-mark" src="/assets/img/mark.png?v=fdc5b2765c" alt="" style="margin:0 auto 14px"><h2 id="soon-t">COMING SOON</h2><p id="soon-s" style="margin-top:8px"></p><button class="btn btn--ink" type="button" data-close style="margin-top:20px">Got it</button></div>`;
           D.body.appendChild(dlg);
           dlg.addEventListener('click', (ev) => { if (ev.target === dlg || ev.target.closest('[data-close]')) close(); });
         }
@@ -336,19 +336,25 @@
     });
     const nav = $('.nav');
     if (nav) { const on = () => nav.classList.toggle('is-scrolled', scrollY > 8); on(); addEventListener('scroll', on, { passive: true }); }
+    // menu dialog: every button that controls it follows its state; Escape closes it and gives focus back to the Menu button
+    const setMenu = (target, open, focus) => {
+      target.hidden = !open; D.documentElement.style.overflow = open ? 'hidden' : '';
+      const btns = $$('.menu-btn').filter((x) => x.getAttribute('aria-controls') === target.id);
+      btns.forEach((x) => x.setAttribute('aria-expanded', String(open)));
+      if (focus) { const f = open ? btns.find((x) => target.contains(x)) : btns.find((x) => !target.contains(x)); if (f) f.focus(); }
+    };
     $$('.menu-btn').forEach((b) => {
       const target = $('#' + b.getAttribute('aria-controls')); if (!target) return;
-      b.addEventListener('click', () => {
-        const open = target.hidden; target.hidden = !open; b.setAttribute('aria-expanded', String(open));
-        D.documentElement.style.overflow = open ? 'hidden' : '';
-      });
-      target.addEventListener('click', (e) => { if (e.target.closest('a')) { target.hidden = true; b.setAttribute('aria-expanded', 'false'); D.documentElement.style.overflow = ''; } });
+      b.addEventListener('click', () => setMenu(target, target.hidden, true));
+      if (target.dataset.wired) return; target.dataset.wired = '1';
+      target.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(target, false, false); });
+      D.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !target.hidden) setMenu(target, false, true); });
     });
     // sidebar "who" chip: session from localStorage (set by the app)
     const s = session.get();
     $$('[data-who]').forEach((el) => {
       if (s && s.address) {
-        el.innerHTML = `<a class="who" href="/app" style="text-decoration:none"><img src="/assets/img/mark.png?v=fdc5b2765c?v=h1" alt=""><span><b>${esc(fmt.short(s.address))}</b><small class="ok">${I.check.replace('<svg', '<svg width="12" height="12"')} Verified · ${esc(s.tier || 'Free')}</small></span></a>`;
+        el.innerHTML = `<a class="who" href="/app" style="text-decoration:none"><img src="/assets/img/mark.png?v=fdc5b2765c" alt=""><span><b>${esc(fmt.short(s.address))}</b><small class="ok">${I.check.replace('<svg', '<svg width="12" height="12"')} Verified · ${esc(s.tier || 'Free')}</small></span></a>`;
       }
     });
   }

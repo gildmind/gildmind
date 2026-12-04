@@ -157,7 +157,7 @@ signer.toLowerCase() === receipt.agent.toLowerCase(); // true = signed by that a
           <li>Transfer logs from creation onward, read in windows of 2,000 blocks from public RPC nodes (about the first hour by default; "Scan deeper" reads more);</li>
           <li>the mint receiver (usually the launch curve), who bought in the first seconds and what share of supply that was, the first transfer to a pool and the time it took, the number of buyers before it, and the top holders over the scanned range.</li>
         </ul>
-        <p>Every number links to the explorer. X-ray reports what happened; it does not call a token good or bad.</p>
+        <p>Every address and transaction links to the explorer, and every number says what it measures. X-ray reports what happened; it does not call a token good or bad.</p>
       </section>
 
       <section id="watch">
@@ -186,7 +186,7 @@ signer.toLowerCase() === receipt.agent.toLowerCase(); // true = signed by that a
         <p>The engine answers under <code>https://gildmind.xyz/api</code>:</p>
         <ul>
           <li><code>GET /api/health</code>: is the engine up.</li>
-          <li><code>GET /api/auth/nonce</code>, <code>POST /api/auth/verify</code>: sign in with a wallet signature (no transaction).</li>
+          <li><code>POST /api/auth/nonce</code>, <code>POST /api/auth/verify</code>: sign in with a wallet signature (no transaction).</li>
           <li><code>GET /api/me</code>: your tier and today's usage.</li>
           <li><code>POST /api/ask</code>: ask with <code>{ question, context }</code>.</li>
           <li><code>POST /api/tts</code>: read a short text out loud (audio/mpeg).</li>
@@ -207,7 +207,7 @@ signer.toLowerCase() === receipt.agent.toLowerCase(); // true = signed by that a
 
       <section id="credits">
         <h2><em>Credits</em></h2>
-        <p>Fonts: Instrument Sans, JetBrains Mono and Departure Mono (all OFL). Animation: GSAP (no-charge license). Chain reads: public Robinhood Chain RPC nodes and Blockscout. AI: Llama 3.3 on Cloudflare Workers AI.</p>
+        <p>Fonts: Instrument Sans, JetBrains Mono and Departure Mono (all OFL). Animation: GSAP (no-charge license). Chain reads: public Robinhood Chain RPC nodes and Blockscout. AI: Llama 3.3 70B and Llama 3.1 8B on Cloudflare Workers AI. Visit counts: Cloudflare Web Analytics (no cookies).</p>
       </section>
     </article>
   </div>
@@ -239,7 +239,7 @@ signer.toLowerCase() === receipt.agent.toLowerCase(); // true = signed by that a
 <script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
 <script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
 <script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
-<script src="/assets/js/core.js?v=fa5a04c0ea" defer></script>
+<script src="/assets/js/core.js?v=6d708c8601" defer></script>
 <!-- @/scripts -->
 <script src="/assets/js/docs.js?v=b3bcbe2447" defer></script>
 </body>

@@ -336,7 +336,7 @@ async function apiTgSetup(env, request) {
   const info = await tgApi(env, 'getWebhookInfo');
   if (!info || !info.ok) return J({ ok: false, reason: 'telegram refused the token or did not answer' });
   let set = null;
-  if (info.result.url !== hook || !(info.result.allowed_updates || []).includes('callback_query') || new URL(request.url).searchParams.get('force') === '1')
+  if (info.result.url !== hook || !(info.result.allowed_updates || []).includes('callback_query') || (new URL(request.url).searchParams.get('force') === '1' && new URL(request.url).searchParams.get('key') === env.TG_SECRET))
     set = await tgApi(env, 'setWebhook', { url: hook, secret_token: env.TG_SECRET, allowed_updates: ['message', 'callback_query'], drop_pending_updates: false });
   const cmds = await tgApi(env, 'setMyCommands', { commands: [
     { command: 'xray', description: 'X-ray any token: /xray 0x…' }, { command: 'stats', description: 'Live Gildmind counters' }, { command: 'price', description: '$GILDMIND price and market cap' }, { command: 'buy', description: 'Official buy link (Pons)' },

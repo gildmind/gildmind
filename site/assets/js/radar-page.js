@@ -25,6 +25,7 @@
   const artUrl = (a) => {
     if (typeof a !== 'string') return null;
     const m = a.match(/^ipfs:\/\/(?:ipfs\/)?([A-Za-z0-9]+)(\/[A-Za-z0-9._-]*)?$/); if (m) return 'https://dbk-vercel.vercel.app/api/ipfs/content/' + m[1] + (m[2] || '');
+    if (/^https:\/\/([a-z0-9-]+\.)?gmgn\.ai\//i.test(a)) return null;   // gmgn.ai images send Cross-Origin-Resource-Policy: same-origin (never load here)
     return okUrl(a);
   };
   const qa = (n, q) => (n == null ? '–' : (q || 'ETH') === 'ETH' ? (+n).toFixed(n >= 1 ? 1 : 3) : Math.round(n).toLocaleString('en-US'));

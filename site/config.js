@@ -39,7 +39,7 @@ window.GILDMIND = {
   links: {
     x: 'https://x.com/gildmind',          // https://x.com/<handle> (empty = hidden)
     telegram: 'https://t.me/gildmind',   // https://t.me/<channel> (empty = hidden)
-    github: '',     // public source code (empty = hidden)
+    github: 'https://github.com/gildmind/gildmind',     // public source code (empty = hidden)
     pons: '',       // empty = automatic: https://ponsfamily.com/launchpad/<CA> once the CA exists
   },
 
